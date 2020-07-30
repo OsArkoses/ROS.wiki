@@ -3,10 +3,10 @@ ROS es una plataforma software de código abierto que proporciona una colección
 
 # Objetivos
 ## Objetivo General
-•	Proporcionar una visión completa del alcance y aplicaciones de ROS como plataforma de software para robótica.
+* Proporcionar una visión completa del alcance y aplicaciones de ROS como plataforma de software para robótica.
 ## Objetivos Específicos
-•	Facilitar a los participantes las áreas de aplicación de ROS, así como su disponibilidad en la programación de la mayoría de los robots existentes. 
-•	Lograr que los participantes comprendan los principales elementos involucrados en ROS, mediante la creación, programación y comunicación de nodos.
+* Facilitar a los participantes las áreas de aplicación de ROS, así como su disponibilidad en la programación de la mayoría de los robots existentes. 
+* Lograr que los participantes comprendan los principales elementos involucrados en ROS, mediante la creación, programación y comunicación de nodos.
 
 # Conocimientos previos
 Para poder asistir al taller, los participantes deben tener los siguientes conocimientos previos:
@@ -25,10 +25,10 @@ a.	Nota: El taller se desarrollará con Python, sin embargo, existe la flexibili
 # Conceptos importantes
 
 ## Nodo Maestro:
-•	Nodo principal de la arquitectura ROS, es el primero que se debe ejecutar, el maestro será donde se registran los nodos y donde acuden a buscar a otros nodos.
-•	El maestro queda a la escucha hasta que otro nodo se inicia.
-•	Cuando se inicia un nodo cualquiera, se registra en el nodo maestro indicando toda la información que puede resultar útil para el resto de nodos.
-•	El enfoque de ROS consiste en facilitar la comunicación entre nodos, ejemplo: en el  software de control de un robot recibiremos información de múltiples sensores, aplicaremos un control y enviaremos información a los actuadores.
+* Nodo principal de la arquitectura ROS, es el primero que se debe ejecutar, el maestro será donde se registran los nodos y donde acuden a buscar a otros nodos.
+* El maestro queda a la escucha hasta que otro nodo se inicia.
+* Cuando se inicia un nodo cualquiera, se registra en el nodo maestro indicando toda la información que puede resultar útil para el resto de nodos.
+* El enfoque de ROS consiste en facilitar la comunicación entre nodos, ejemplo: en el  software de control de un robot recibiremos información de múltiples sensores, aplicaremos un control y enviaremos información a los actuadores.
 
 ## Nodes
 Son los procesos que realizan las distintas tareas necesarias para nuestro robot, como por ejemplo leer información de un sensor de distancias laser o enviar una referencia de velocidad a una rueda de nuestro robot.
@@ -48,16 +48,8 @@ Los servicios son la otra forma que tiene ROS de comunicar entre nodos. Pero en 
 
 
 # Comandos Principales
-Comando	Descripición
-	
-	
 
 
-	
-	
-	
-	
-	
 
 <table>
 <tr><td><b>Comando</b></td><td><b>Descripción</b></td></tr>
@@ -80,24 +72,23 @@ rostopic pub -1 /turtle1/cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0,
 ## Publisher
 
 `#! /usr/bin/env python`
-`import rospy`
-`from std_msgs.msg import Int32 `
 
+`import rospy`
+
+`from std_msgs.msg import Int32 `
 
 `rospy.init_node('topic_publisher')`
 
 `pub = rospy.Publisher('/counter', Int32, queue_size=1)`
-
 `rate = rospy.Rate(2)`
 
-`count = Int32()`
+  `count = Int32()`
 
-`count.data = 0`
+     `count.data = 0`
 
+     `while not rospy.is_shutdown():`
 
-`while not rospy.is_shutdown(): `
-
-     `pub.publish(count)`
+     ``pub.publish(count)`
 
      `count.data += 1`
 
