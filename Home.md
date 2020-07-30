@@ -2,9 +2,9 @@
 ROS es una plataforma software de código abierto que proporciona una colección de herramientas, bibliotecas y convenciones que tienen como objetivo simplificar la tarea de crear un comportamiento robusto y complejo en una amplia variedad de plataformas robóticas, implementado en ambientes comerciales e investigación.  La primera versión de ROS se asociada a una distribución de Linux, concretamente a una versión de Ubuntu, en cambio la segunda versión de ROS puede ser instalada en Windows 10, a nivel de programación se emplean dos lenguajes C++ y Python. El presente taller tiene como objetivo proporcionar a los participantes los recursos y conocimientos necesarios para iniciar en proyectos de robótica con arquitectura distribuida, implementando ROS para el desarrollo de software complejo, eficiente y robusto.
 
 # Objetivos
-Objetivo General
+## Objetivo General
 •	Proporcionar una visión completa del alcance y aplicaciones de ROS como plataforma de software para robótica.
-Objetivos Específicos
+## Objetivos Específicos
 •	Facilitar a los participantes las áreas de aplicación de ROS, así como su disponibilidad en la programación de la mayoría de los robots existentes. 
 •	Lograr que los participantes comprendan los principales elementos involucrados en ROS, mediante la creación, programación y comunicación de nodos.
 
@@ -24,25 +24,25 @@ a.	Nota: El taller se desarrollará con Python, sin embargo, existe la flexibili
 
 # Conceptos importantes
 
-Nodo Maestro:
+## Nodo Maestro:
 •	Nodo principal de la arquitectura ROS, es el primero que se debe ejecutar, el maestro será donde se registran los nodos y donde acuden a buscar a otros nodos.
 •	El maestro queda a la escucha hasta que otro nodo se inicia.
 •	Cuando se inicia un nodo cualquiera, se registra en el nodo maestro indicando toda la información que puede resultar útil para el resto de nodos.
 •	El enfoque de ROS consiste en facilitar la comunicación entre nodos, ejemplo: en el  software de control de un robot recibiremos información de múltiples sensores, aplicaremos un control y enviaremos información a los actuadores.
 
-Nodes
+## Nodes
 Son los procesos que realizan las distintas tareas necesarias para nuestro robot, como por ejemplo leer información de un sensor de distancias laser o enviar una referencia de velocidad a una rueda de nuestro robot.
 
-Parameter Server
+## Parameter Server
 El servidor de parámetros permite el almacenamiento de valores en base a una clave de forma centralizada y común a todos los nodos. El “Parameter Server” utiliza YAML como leguaje de marcado.
 
-Messages
+## Messages
 Los nodos se comunican entre ellos pasándose mensajes. Un mensaje es simplemente la definición de una estructura de datos para modelar la información que compartirá. La descripción se guarda en un archivo .msg.
 
-Topics
+## Topics
 Una de las formas de comunicarse entre nodos es mediante “Topics”. Un Topic es el nombre que recibe el canal de comunicación. Los nodos pueden publicar o subscribirse a un Topic, normalmente suele ser una arquitectura 1 publica N suscriben.
 
-Service
+## Service
 Los servicios son la otra forma que tiene ROS de comunicar entre nodos. Pero en los servicios el nodo puede enviar una petición y recibir una respuesta.
 
 
@@ -80,7 +80,6 @@ rostopic pub -1 /turtle1/cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0,
 ## Publisher
 
 `#! /usr/bin/env python`
-
 `import rospy`
 `from std_msgs.msg import Int32 `
 
@@ -98,11 +97,11 @@ rostopic pub -1 /turtle1/cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0,
 
 `while not rospy.is_shutdown(): `
 
-  `pub.publish(count)`
+     `pub.publish(count)`
 
-  `count.data += 1`
+     `count.data += 1`
 
-  `rate.sleep()`
+     `rate.sleep()`
 
 
 
@@ -119,7 +118,7 @@ rostopic pub -1 /turtle1/cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0,
 
 `def callback(msg): `
 
-  `print msg.data`
+     `print msg.data`
 
 
 `rospy.init_node('topic_subscriber')`
@@ -133,9 +132,7 @@ rostopic pub -1 /turtle1/cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0,
 
 `<launch>`
 
-   `<node pkg="pkg1" type="simple_topic_publisher.py" name="counter"  output="screen">`
-
-   `</node>`
+     `<node pkg="pkg1" type="simple_topic_publisher.py" name="counter"  output="screen"></node>`
 
 `</launch>`
 
@@ -324,7 +321,7 @@ Práctica No. 3: Subscriptor
 
 6.	Ejecutar el launch
 
-roslaunch practica3 suscriptor.launch
+`roslaunch practica3 suscriptor.launch`
 
 
 
@@ -341,65 +338,91 @@ roslaunch practica3 suscriptor.launch
 
 
 
-Práctica No. 4:  Mover robot Mira con un publicador
+## Práctica No. 4:  Mover robot Mira con un publicador
 
 1.	Iniciar todos los servicios de Gazebo
+
 `roslaunch gazebo_ros empty_world.launch`
 
+
 2.	Agregar objeto al ambiente gazebo
-roslaunch my_mira_description start_mira_with_controllers.launch 
+
+
+`roslaunch my_mira_description start_mira_with_controllers.launch `
+
 
 3.	Ver lista de tópicos
-rostopic list
 
-Salida esperada:
- 
-	
+
+`rostopic list`
+
+
 
 4.	Publicar valor en un  topic
-rostopic pub /mira/roll_joint_position_controller/command std_msgs/Float64 "data: 0.2"
+
+`rostopic pub /mira/roll_joint_position_controller/command std_msgs/Float64 "data: 0.2"`
+
  
  
  
-Práctica No. 4.1:  Asignación
-•	Crear tres nodos en ROS publicador para los siguientes tópicos:
-o	Modificar el valor del tópico: /mira/roll_joint_position_controller/command en 0.2
-o	Modificar el valor del tópico: /mira/pitch_joint_position_controller/command en 0.2
-o	Modificar el valor del tópico: /mira/yaw_joint_position_controller/command en 0.2
+# Práctica No. 4.1:  Asignación
+
+Crear tres nodos en ROS publicador para los siguientes tópicos:
+* Modificar el valor del tópico: /mira/roll_joint_position_controller/command en 0.2
+* Modificar el valor del tópico: /mira/pitch_joint_position_controller/command en 0.2
+* Modificar el valor del tópico: /mira/yaw_joint_position_controller/command en 0.2
 
 Para esta asignación es importante conocer:
+
 1.	Información del nodo
-rostopic info /<Nodo>
-rostopic info /mira/roll_joint_position_controller/command
-  Resultado esperado:
- 
+
+`rostopic info /<Nodo>`
+
+`rostopic info /mira/roll_joint_position_controller/command`
+
+
 
 2.	Información del mensaje
-rosmsg show <message>
-rosmsg show std_msgs/Int32
+
+`rosmsg show <message>`
+
+`rosmsg show std_msgs/Int32`
+
 
 Ejemplo Twist:
+
 1.	Ver información
  
 2.	Definir el tipo de datos
-from geometry_msgs.msg import Twist
-move_circle = Twist()
-move_circle.linear.x = 0.2
-move_circle.angular.z = 0.2
+
+`from geometry_msgs.msg import Twist`
+
+`move_circle = Twist()`
+
+`move_circle.linear.x = 0.2`
+
+`move_circle.angular.z = 0.2`
 
 3.	Publicar información
-my_pub = rospy.Publisher('/cmd_vel', Twist, queue_size=1)
-my_pub.publish(move_circle)
-Práctica No. 5: Mover robot Jaco
+
+`my_pub = rospy.Publisher('/cmd_vel', Twist, queue_size=1)`
+
+`my_pub.publish(move_circle)`
+
+
+# Práctica No. 5: Mover robot Jaco
 
 Terminal 1:
-roslaunch jaco_on_table jaco_on_table_gazebo_controlled.launch
 
-Terminal 2
-roslaunch jaco_on_table_moveit jaco_on_table_moveit.launch
+`roslaunch jaco_on_table jaco_on_table_gazebo_controlled.launch`
+
+Terminal 2:
+
+`roslaunch jaco_on_table_moveit jaco_on_table_moveit.launch`
 
 Terminal 3:
-roslaunch jaco_on_table_moveit jaco_on_table_rviz.launch
+
+`roslaunch jaco_on_table_moveit jaco_on_table_rviz.launch`
 
  
  
