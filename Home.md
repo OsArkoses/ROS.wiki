@@ -40,7 +40,7 @@ El servidor de parámetros permite el almacenamiento de valores en base a una cl
 Los nodos se comunican entre ellos pasándose mensajes. Un mensaje es simplemente la definición de una estructura de datos para modelar la información que compartirá. La descripción se guarda en un archivo .msg.
 
 ## Topics
-Una de las formas de comunicarse entre nodos es mediante “Topics”. Un Topic es el nombre que recibe el canal de comunicación. Los nodos pueden publicar o subscribirse a un Topic, normalmente suele ser una arquitectura 1 publica N suscriben.
+Una de las formas de comunicarse entre nodos es mediante “Topics”. Un Topic es el nombre que recibe el canal de comunicación. Los nodos pueden publicar o suscribirse a un Topic, normalmente suele ser una arquitectura 1 publica N suscriben.
 
 ## Service
 Los servicios son la otra forma que tiene ROS de comunicar entre nodos. Pero en los servicios el nodo puede enviar una petición y recibir una respuesta.
@@ -250,7 +250,7 @@ Resultado esperado:
 
 
 
-## Práctica No. 3: Subscriptor
+## Práctica No. 3: Suscriptor
  
 1.	Crear un nuevo paquete con dependencias std_msgs y rospy
 
