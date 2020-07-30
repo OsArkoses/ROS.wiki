@@ -1,6 +1,15 @@
 # Introducción
 ROS es una plataforma software de código abierto que proporciona una colección de herramientas, bibliotecas y convenciones que tienen como objetivo simplificar la tarea de crear un comportamiento robusto y complejo en una amplia variedad de plataformas robóticas, implementado en ambientes comerciales e investigación.  La primera versión de ROS se asociada a una distribución de Linux, concretamente a una versión de Ubuntu, en cambio la segunda versión de ROS puede ser instalada en Windows 10, a nivel de programación se emplean dos lenguajes C++ y Python. El presente taller tiene como objetivo proporcionar a los participantes los recursos y conocimientos necesarios para iniciar en proyectos de robótica con arquitectura distribuida, implementando ROS para el desarrollo de software complejo, eficiente y robusto.
 
+
+# Recursos Importantes
+* Máquina virtual configurada:
+https://unahedu-my.sharepoint.com/:u:/g/personal/oghernandez_unah_edu_hn/EUjjaobfrFJMmPzPji3fq5oBXG1W4mXmhAr3sGj2xB4v5Q?e=FPfFnP
+
+* Presentación:
+https://docs.google.com/presentation/d/19ywEAVcxpGZKIkhZIIxZSNQP6BpxL0AvIk9_zjiHVIc/edit?usp=sharing
+
+
 # Objetivos
 ## Objetivo General
 * Proporcionar una visión completa del alcance y aplicaciones de ROS como plataforma de software para robótica.
