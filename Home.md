@@ -250,7 +250,7 @@ Resultado esperado:
 
 
 
-Práctica No. 3: Subscriptor
+## Práctica No. 3: Subscriptor
  
 1.	Crear un nuevo paquete con dependencias std_msgs y rospy
 
