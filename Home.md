@@ -49,17 +49,30 @@ Los servicios son la otra forma que tiene ROS de comunicar entre nodos. Pero en 
 
 # Comandos Principales
 Comando	Descripición
-printenv | grep ROS	Ver variables de entorno ROS
-source devel/setup.bash	Definir el espacio de trabajo de ROS, ubicados en la carpeta catkin_ws
+	
+	
+
+
+	
+	
+	
+	
+	
+
+<table>
+<tr><td><b>Comando</b></td><td><b>Descripción</b></td></tr>
+<tr><td> printenv | grep ROS  </td><td>  Ver variables de entorno ROS   </td></tr>
+<tr><td>source devel/setup.bash 
 cd ~/catkin_ws/src
+  </td><td>   Definir el espacio de trabajo de ROS, ubicados en la carpeta catkin_ws  </td></tr>
+<tr><td> catkin_create_pkg package_name std_msgs rospy roscpp  </td><td>   Creación de paquete con las dependencias requeridas  </td></tr>
+<tr><td>rostopic list   </td><td>Lista de tópicos activos     </td></tr>
+<tr><td>catkin_make   </td><td>Construir un espacio de trabajo catkin y obtener el archivo de configuración     </td></tr>
+<tr><td>rostopic echo topic_name   </td><td>Imprimir información del tópico     </td></tr>
+<tr><td>rostopic pub <topic_name> <message_type> <value>
 
-catkin_create_pkg package_name std_msgs rospy roscpp	Creación de paquete con las despendencias requeridas
-rostopic list	Lista de tópicos activos
-catkin_make	Construir un espacio de trabajo catkin y obtener el archivo de configuración
-rostopic echo topic_name	Imprimir información del tópico
-rostopic pub <topic_name> <message_type> <value>
-
-rostopic pub -1 /turtle1/cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0, 0.0, 1.8]'	Publicar en topic
+rostopic pub -1 /turtle1/cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0, 0.0, 1.8]'   </td><td>Publicar en topic     </td></tr>
+</table>
 
 
 # Código Base
@@ -119,9 +132,13 @@ rostopic pub -1 /turtle1/cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0,
 ## Launch
 
 `<launch>`
+
    `<node pkg="pkg1" type="simple_topic_publisher.py" name="counter"  output="screen">`
+
    `</node>`
+
 `</launch>`
+
 
 
 
@@ -136,16 +153,24 @@ rostopic pub -1 /turtle1/cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0,
 
 ## Práctica No. 1: Hola Mundo
 1.	Terminal 1: Ejecutar el nodo maestro
+
 `roscore`
 
 2.	Terminal 2: Ejecutar la simulación de ejemplo
+
 `rosrun turtlesim turtlesim_node`
 
+
 3.	Terminal 3: Ejecutar nodo para controlar la tortuga mediante el teclado
+
 `rosrun turtlesim turtle_teleop_key`
 
+
 4.	Terminal 4: Ver nodos y tópicos
+
 `rosrun rqt_graph rqt_graph`
+
+
 
 
 
@@ -160,35 +185,58 @@ rostopic pub -1 /turtle1/cmd_vel geometry_msgs/Twist -- '[2.0, 0.0, 0.0]' '[0.0,
 ## Práctica No. 2: Publicador
 
 1.	Crear un nuevo paquete con dependencias std_msgs y rospy
+
 `cd src`
+
 `catkin_create_pkg practica2 std_msgs rospy`
+
 `cd practica2/src`
 
+
 2.	Crear nodo publicador.py, con el siguiente código
+
 `#! /usr/bin/env python`
 
+
 `import rospy`
+
 `from std_msgs.msg import Int32 `
 
+
 `rospy.init_node('topic_publisher')`
+
 `pub = rospy.Publisher('/counter', Int32, queue_size=1)`
+
 `rate = rospy.Rate(2)`
+
 `count = Int32()`
+
 `count.data = 0`
 
+
 `while not rospy.is_shutdown(): `
+
   `pub.publish(count)`
+
   `count.data += 1`
+
   `rate.sleep()`
 
+
 3.	Dar permisos de ejecución al nodo
+
 `sudo chmod +x publicador.py`
 
+
 4.	Ejecutar el nodo directamente
-rosrun practica2 publicador.py
+
+`rosrun practica2 publicador.py`
+
 
 5.	Terminal 2: Ver información del topic
-rostopic echo /counter
+
+`rostopic echo /counter`
+
 
 Resultado esperado:
  
@@ -197,56 +245,87 @@ Resultado esperado:
 •	Crear el archivo publicador.launch con el contenido:
 `<launch>`
 
+
    `<node pkg="practica2" type="publisher.py" name="counter"  output="screen">`
 
+
    `</node>`
+
 
 `</launch>`
 
 
+
 7.	Ejecutar el launch
+
 `roslaunch practica2 publicador.launch`
+
 
 
 Práctica No. 3: Subscriptor
  
 1.	Crear un nuevo paquete con dependencias std_msgs y rospy
+
 `cd src`
+
 `catkin_create_pkg practica3 std_msgs rospy`
+
 `cd pkg_suscriptor/src`
 
+
 2.	Crear nodo suscriptor.py, con el siguiente código
+
 `#! /usr/bin/env python`
+
 `import rospy`
+
 `from std_msgs.msg import Int32 `
 
+
 `def callback(msg): `
+
   `print msg.data`
 
+
 `rospy.init_node('topic_subscriber')`
+
 `sub = rospy.Subscriber('counter', Int32, callback)`
+
 `rospy.spin()`
 
+
 3.	Dar permisos de ejecución al nodo
+
 `sudo chmod +x suscriptor.py`
 
+
 4.	Ejecutar el nodo directamente
+
 `rosrun practica3 suscriptor.py`
+
+
 
 5.	Definir el launch
 •	Crear la carpeta de launch en el paquete
 •	Crear el archivo suscriptor.launch con el contenido:
+
 `<launch>`
+
 
    `<node pkg="practica3" type="suscriptor.py" name="counter"  output="screen">`
 
+
    `</node>`
+
 
 `</launch>`
 
 
+
 6.	Ejecutar el launch
+
 roslaunch practica3 suscriptor.launch
+
 
 
 
@@ -265,7 +344,7 @@ roslaunch practica3 suscriptor.launch
 Práctica No. 4:  Mover robot Mira con un publicador
 
 1.	Iniciar todos los servicios de Gazebo
-roslaunch gazebo_ros empty_world.launch
+`roslaunch gazebo_ros empty_world.launch`
 
 2.	Agregar objeto al ambiente gazebo
 roslaunch my_mira_description start_mira_with_controllers.launch 
